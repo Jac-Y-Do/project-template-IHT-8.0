@@ -1,30 +1,28 @@
-import { Box, Skeleton, SkeletonText, Stack } from '@chakra-ui/react'
-
+import { Card, Skeleton, SkeletonText, Stack } from '@chakra-ui/react'
+import { useTheme } from 'next-themes'
 export default function EventSkeleton () {
+  const { resolvedTheme } = useTheme()
   return (
-    <Box
-      aspectRatio={{ base: 16 / 9 }}
+    <Card.Root
       borderRadius='xl'
       h='auto'
-      w={{ base: '100%', md: '300px', lg: '300px' }}
+      w={{ base: '100%', sm: '280px', md: '300px' }}
+      flexShrink={0}
       shadow='md'
-      backgroundColor='white'
-      color='black'
-      p={6}
+      backgroundColor={resolvedTheme === 'light' ? 'white' : 'black'}
+      color={resolvedTheme === 'light' ? 'black' : 'white'}
     >
-      <Skeleton
-        w='100%'
-        aspectRatio={{ base: 16 / 9, md: 4 / 3 }}
-        height='auto'
-        borderRadius='md'
-        mb={2}
-      />
+      <Card.Body display='flex' flexDirection='column'>
+        <Skeleton
+          aspectRatio={{ base: 16 / 9, md: 4 / 3 }}
+          borderRadius='lg'
+          overflow='hidden'
+        />
 
-      <Stack>
-        <Stack minH='280px'>
-          <SkeletonText noOfLines={7} />
+        <Stack mt={{ base: 4, md: 6 }} gap={{ base: 2, md: 3 }}>
+          <SkeletonText noOfLines={6} skeletonHeight='16px' gap='6' />
         </Stack>
-      </Stack>
-    </Box>
+      </Card.Body>
+    </Card.Root>
   )
 }

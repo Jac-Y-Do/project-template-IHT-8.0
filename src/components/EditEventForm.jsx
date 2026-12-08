@@ -233,8 +233,8 @@ export default function EditEventForm ({
               <VStack width='100%' spacing={3} justifyContent='space-around'>
                 <Button
                   onClick={cancel}
-                  color='white'
-                  backgroundColor='#535448'
+                  color='black'
+                  backgroundColor='#F7F7F2'
                   _hover={{ bg: '#dadad4', color: 'black' }}
                   width='100%'
                 >
@@ -247,7 +247,9 @@ export default function EditEventForm ({
                   backgroundColor='#535448'
                   _hover={{ bg: '#dadad4', color: 'black' }}
                   width='100%'
-                  isLoading={isSubmitting}
+                  loading={isSubmitting}
+                  disabled={isSubmitting}
+                  loadingText='Adding event...'
                 >
                   Update
                 </Button>

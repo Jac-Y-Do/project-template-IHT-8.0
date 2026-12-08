@@ -22,7 +22,7 @@ const ImageCarousel = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       handleNextImage()
-    }, 5000)
+    }, 8000)
 
     return () => clearTimeout(timer)
   }, [currentImageIndex])

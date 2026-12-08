@@ -2,7 +2,7 @@ import { EventContext } from '../context/EventContext'
 import {
   Box,
   Text,
-  SimpleGrid,
+  Flex,
   InputGroup,
   Input,
   Container,
@@ -20,13 +20,49 @@ import EventSkeleton from '../components/EventSkeleton'
 export const EventsPage = () => {
   const { events, categories, loading, error } = useContext(EventContext)
   const navigate = useNavigate()
-
   const [eventList, setEventList] = useState([])
   const [searchItem, setSearchItem] = useState('')
   const [selectedCategoryIds, setSelectedCategoryIds] = useState([])
   useEffect(() => {
+    filterEvents(selectedCategoryIds, searchItem)
+  }, [events, categories, selectedCategoryIds, searchItem])
+  /*
+  useEffect(() => {
     setEventList(events)
   }, [events])
+*/
+
+  const filterEvents = (categoryIds, searchTerm) => {
+    const filteredItems = events.filter(event => {
+      const matchesCategory =
+        categoryIds.length === 0 ||
+        event.categoryIds.some(id => categoryIds.includes(id))
+
+      const matchesSearchTerm =
+        event.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        event.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        event.location.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        event.startTime.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        event.endTime.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        event.categoryIds.some(categoryId => {
+          const category = categories.find(
+            category => category.id === categoryId
+          )
+          return category?.name.toLowerCase().includes(searchTerm.toLowerCase())
+        })
+
+      return matchesCategory && matchesSearchTerm
+    })
+    setEventList(filteredItems)
+  }
+
+  // nieuwe handleInputChange
+  const handleInputChange = e => {
+    // get the value of the search
+    const searchTerm = e.target.value
+    // set the searchItem state
+    setSearchItem(searchTerm)
+  }
 
   const handleCategoryChange = (categoryId, checked) => {
     setSelectedCategoryIds(currentIds => {
@@ -46,55 +82,6 @@ export const EventsPage = () => {
         event.categoryIds.some(id => categoryIds.includes(id))
       )
     })
-
-    setEventList(filteredItems)
-  }
-
-  const handleInputChange = e => {
-    // get the value of the search
-    const searchTerm = e.target.value
-    // set the searchItem state
-    setSearchItem(searchTerm)
-
-    // no entry -> show all recipes
-    if (!searchTerm.trim()) {
-      setEventList(events)
-      return
-    }
-
-    const filteredItems = events.filter(event => {
-      const searchTitle = event.title
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase())
-      const searchDescription = event.description
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase())
-      const searchLocation = event.location
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase())
-      const searchStart = event.startTime
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase())
-      const searchEnd = event.endTime
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase())
-
-      const searchCategory = event.categoryIds.some(categoryId => {
-        const category = categories.find(category => category.id === categoryId)
-
-        return category?.name.toLowerCase().includes(searchTerm.toLowerCase())
-      })
-
-      return (
-        searchTitle ||
-        searchDescription ||
-        searchLocation ||
-        searchStart ||
-        searchEnd ||
-        searchCategory
-      )
-    })
-    // update the recipes
     setEventList(filteredItems)
   }
 
@@ -169,16 +156,11 @@ export const EventsPage = () => {
         ))}
       </HStack>
 
-      <SimpleGrid
-        columns={{ base: 1, md: 2, lg: 3, xl: 4 }}
-        gap={6}
-        minChildWidth='250px'
-        paddingTop={6}
-        paddingLeft={6}
-        paddingRight={6}
-      >
+      <Flex wrap='wrap' justifyContent='center' gap={4} p={6}>
         {loading
-          ? Array.from({ length: 12 }).map((_, i) => <EventSkeleton key={i} />)
+          ? Array.from({ length: events.length || 9 }).map((_, i) => (
+              <EventSkeleton key={i} />
+            ))
           : eventList.map(e => (
               <EventCard
                 key={e.id}
@@ -187,10 +169,10 @@ export const EventsPage = () => {
                 navigate={navigate}
               />
             ))}
-      </SimpleGrid>
+      </Flex>
 
       {error && <Text color='red.500'>{error}</Text>}
-      {eventList.length === 0 && (
+      {!loading && !error && eventList.length === 0 && (
         <Container centerContent fontSize={{ base: '3xl' }}>
           No events found...
         </Container>

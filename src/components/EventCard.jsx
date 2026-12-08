@@ -1,4 +1,5 @@
 import { Card, Image, Box, Stack, Heading, Text } from '@chakra-ui/react'
+import { useTheme } from 'next-themes'
 
 const convertDateTime = date => {
   const d = new Date(date)
@@ -11,20 +12,24 @@ const convertDateTime = date => {
 }
 
 export const EventCard = ({ event, categories, navigate }) => {
+  const { resolvedTheme } = useTheme()
   return (
     <Card.Root
       onClick={() => navigate(`/event/${event.id}`)}
       key={event.id}
       borderRadius='xl'
       h='auto'
-      maxW={{ base: '100%', md: '300px', lg: '300px' }}
+      w={{ base: '100%', sm: '280px', md: '300px' }}
+      flexShrink={0}
       cursor='pointer'
       transition='transform 0.15s ease'
       shadow='md'
-      backgroundColor='white'
-      color='black'
+      backgroundColor={resolvedTheme === 'light' ? '#dadad4' : '#535448'} // Lichtgroen in light mode, donkergroen in dark mode
+      color={resolvedTheme === 'light' ? 'black' : 'white'} // Zwart in light mode, wit in dark mode
       _hover={{
-        transform: 'scale(1.01)'
+        transform: 'scale(1.01)',
+        backgroundColor: resolvedTheme === 'light' ? '#dadad4' : '#535448', // Donkerder groen in dark mode
+        color: resolvedTheme === 'light' ? 'white' : '#dadad4' // Wit in light mode, lichtgroen in dark mode
       }}
     >
       <Card.Body display='flex' flexDirection='column'>

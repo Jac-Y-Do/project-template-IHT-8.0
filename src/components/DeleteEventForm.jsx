@@ -1,8 +1,9 @@
 import { Dialog, Button, VStack, Text } from '@chakra-ui/react'
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { EventContext } from '../context/EventContext'
 import { toaster } from './ui/toaster'
+
 const convertDateTime = date => {
   const d = new Date(date)
   const dag = String(d.getDate()).padStart(2, '0')
@@ -16,9 +17,13 @@ const convertDateTime = date => {
 export default function DeleteEventForm ({ modalOpen, event, cancel, finish }) {
   const { fetchData } = useContext(EventContext)
   const navigate = useNavigate()
+  const [isDeleting, setIsDeleting] = useState(false)
 
   const onSubmit = async e => {
     e.preventDefault()
+    if (isDeleting) return
+
+    setIsDeleting(true)
     try {
       const response = await fetch(`http://localhost:3000/events/${event.id}`, {
         method: 'DELETE'
@@ -41,6 +46,8 @@ export default function DeleteEventForm ({ modalOpen, event, cancel, finish }) {
         description: error.message,
         type: 'error'
       })
+    } finally {
+      setIsDeleting(false)
     }
   }
 
@@ -82,8 +89,8 @@ export default function DeleteEventForm ({ modalOpen, event, cancel, finish }) {
                 <Button
                   type='button'
                   onClick={cancel}
-                  color='white'
-                  backgroundColor='#535448'
+                  color='black'
+                  backgroundColor='#F7F7F2'
                   _hover={{ bg: '#dadad4', color: 'black' }}
                   width='100%'
                 >
@@ -96,6 +103,9 @@ export default function DeleteEventForm ({ modalOpen, event, cancel, finish }) {
                   backgroundColor='#ff0000'
                   _hover={{ bg: '#ff9999', color: 'black' }}
                   width='100%'
+                  loading={isDeleting}
+                  disabled={isDeleting}
+                  loadingText='Deleting event...'
                 >
                   Delete
                 </Button>

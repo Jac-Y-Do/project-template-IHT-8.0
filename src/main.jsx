@@ -9,6 +9,7 @@ import { Root } from './components/Root'
 // import App from './App'
 import { EventProvider } from './context/EventContext'
 import { EventPage, loader as postLoader } from './pages/EventPage'
+import EventPageSkeleton from './components/EventPageSkeleton'
 
 const router = createBrowserRouter([
   {
@@ -23,8 +24,9 @@ const router = createBrowserRouter([
       {
         path: '/event/:eventId',
         element: <EventPage />,
-        loader: postLoader
+        loader: postLoader,
         // action: addComment,
+        HydrateFallback: EventPageSkeleton
       },
       {
         path: '/about/',

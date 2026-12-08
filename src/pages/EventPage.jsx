@@ -14,6 +14,7 @@ import { EventContext } from '../context/EventContext'
 import EditEventForm from '../components/EditEventForm'
 import DeleteEventForm from '../components/DeleteEventForm'
 import { useNavigate } from 'react-router-dom'
+import { useTheme } from 'next-themes'
 
 export const loader = async ({ params }) => {
   try {
@@ -43,6 +44,7 @@ const convertDateTime = date => {
 }
 
 export const EventPage = () => {
+  const { resolvedTheme } = useTheme()
   const { event } = useLoaderData()
   const [modalOpen, setModalOpen] = useState(false)
   const [modal2Open, setModal2Open] = useState(false)
@@ -99,7 +101,8 @@ export const EventPage = () => {
         paddingBottom={16}
         maxW='1440px'
         marginX='auto'
-        backgroundColor='#ffffff'
+        backgroundColor={resolvedTheme === 'light' ? '#ffffff' : '#000000'} // Lichtgroen in light mode, donkergroen in dark mode
+        color={resolvedTheme === 'light' ? 'black' : 'white'} // Zwart in light mode, wit in dark mode
       >
         <Box margin={10}>
           <Stack flex='1' gap={{ base: 2 }}>

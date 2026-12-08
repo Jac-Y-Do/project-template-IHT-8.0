@@ -10,7 +10,7 @@ import {
 import { useState, useContext } from 'react'
 import { EventContext } from '../context/EventContext'
 import AddEventForm from './AddEventForm'
-
+import { ColorModeToggle } from './ColorModeToggle'
 export const Navigation = () => {
   const [modalOpen, setModalOpen] = useState(false)
   const { categories } = useContext(EventContext)
@@ -67,6 +67,7 @@ export const Navigation = () => {
                 >
                   About
                 </Link>
+                <ColorModeToggle />
               </HStack>
             </Flex>
           </Container>
