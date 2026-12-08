@@ -20,7 +20,7 @@ export const Footer = () => {
               w='auto'
               h='50px'
             />
-            <Text>Version 8.0</Text>
+            <Text>Version 8.1</Text>
           </VStack>
         </Container>
       </Box>
