@@ -139,44 +139,47 @@ export const EventsPage = () => {
         </InputGroup>
       </Box>
 
-      <HStack m={4}>
-        <Text>Select a category:</Text>
-        {categories.map(category => (
-          <Checkbox.Root
-            key={category.id}
-            checked={selectedCategoryIds.includes(category.id)}
-            onCheckedChange={details =>
-              handleCategoryChange(category.id, details.checked)
-            }
-          >
-            <Checkbox.HiddenInput />
-            <Checkbox.Control />
-            <Checkbox.Label>{category.name}</Checkbox.Label>
-          </Checkbox.Root>
-        ))}
-      </HStack>
+      <Box maxW='1440px' marginX='auto' p={6}>
+        <HStack m={4}>
+          <Text>Select a category:</Text>
+          {categories.map(category => (
+            <Checkbox.Root
+              key={category.id}
+              checked={selectedCategoryIds.includes(category.id)}
+              onCheckedChange={details =>
+                handleCategoryChange(category.id, details.checked)
+              }
+            >
+              <Checkbox.HiddenInput />
+              <Checkbox.Control />
+              <Checkbox.Label>{category.name}</Checkbox.Label>
+            </Checkbox.Root>
+          ))}
+        </HStack>
+      </Box>
+      <Box maxW='1800px' marginX='auto' p={6}>
+        <Flex wrap='wrap' justifyContent='center' gap={4} p={6}>
+          {loading
+            ? Array.from({ length: events.length || 9 }).map((_, i) => (
+                <EventSkeleton key={i} />
+              ))
+            : eventList.map(e => (
+                <EventCard
+                  key={e.id}
+                  event={e}
+                  categories={categories}
+                  navigate={navigate}
+                />
+              ))}
+        </Flex>
 
-      <Flex wrap='wrap' justifyContent='center' gap={4} p={6}>
-        {loading
-          ? Array.from({ length: events.length || 9 }).map((_, i) => (
-              <EventSkeleton key={i} />
-            ))
-          : eventList.map(e => (
-              <EventCard
-                key={e.id}
-                event={e}
-                categories={categories}
-                navigate={navigate}
-              />
-            ))}
-      </Flex>
-
-      {error && <Text color='red.500'>{error}</Text>}
-      {!loading && !error && eventList.length === 0 && (
-        <Container centerContent fontSize={{ base: '3xl' }}>
-          No events found...
-        </Container>
-      )}
+        {error && <Text color='red.500'>{error}</Text>}
+        {!loading && !error && eventList.length === 0 && (
+          <Container centerContent fontSize={{ base: '3xl' }}>
+            No events found...
+          </Container>
+        )}
+      </Box>
     </>
   )
 }

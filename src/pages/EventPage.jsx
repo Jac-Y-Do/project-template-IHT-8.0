@@ -101,8 +101,8 @@ export const EventPage = () => {
         paddingBottom={16}
         maxW='1440px'
         marginX='auto'
-        backgroundColor={resolvedTheme === 'light' ? '#ffffff' : '#000000'} // Lichtgroen in light mode, donkergroen in dark mode
-        color={resolvedTheme === 'light' ? 'black' : 'white'} // Zwart in light mode, wit in dark mode
+        backgroundColor={resolvedTheme === 'light' ? 'white' : 'black'}
+        color={resolvedTheme === 'light' ? 'black' : 'white'}
       >
         <Box margin={10}>
           <Stack flex='1' gap={{ base: 2 }}>

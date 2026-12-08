@@ -37,7 +37,8 @@ export function ColorModeToggle () {
         backgroundColor='#535448'
         _hover={{ bg: '#dadad4', color: 'black' }}
         aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-        padding={(3, 2)}
+        px={3}
+        py={2}
         borderRadius={4}
         h={10}
       >
@@ -54,7 +55,8 @@ export function ColorModeToggle () {
         backgroundColor='#535448'
         _hover={{ bg: '#dadad4', color: 'black' }}
         aria-label='Switch to system theme'
-        padding={(3, 2)}
+        px={3}
+        py={2}
         borderRadius={4}
         h={10}
       >

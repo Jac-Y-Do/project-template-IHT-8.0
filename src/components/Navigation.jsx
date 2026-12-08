@@ -5,7 +5,8 @@ import {
   Spacer,
   HStack,
   Image,
-  Link
+  Link,
+  Text
 } from '@chakra-ui/react'
 import { useState, useContext } from 'react'
 import { EventContext } from '../context/EventContext'
@@ -33,6 +34,12 @@ export const Navigation = () => {
                 alt='I Have Tickets'
                 w='50px'
                 h='50px'
+                display='none'
+                css={{
+                  '@media (width > 600px)': {
+                    display: 'block'
+                  }
+                }}
               />
 
               <Spacer />
@@ -42,7 +49,8 @@ export const Navigation = () => {
                   color='white'
                   backgroundColor='#535448'
                   _hover={{ bg: '#dadad4', color: 'black' }}
-                  padding={(3, 2)}
+                  px={3}
+                  py={2}
                   borderRadius={4}
                 >
                   Events
@@ -52,17 +60,30 @@ export const Navigation = () => {
                   color='white'
                   backgroundColor='#535448'
                   _hover={{ bg: '#dadad4', color: 'black' }}
-                  padding={(3, 2)}
+                  px={3}
+                  py={2}
                   borderRadius={4}
                 >
-                  Add Event
+                  <Text
+                    css={{ '@media (min-width: 600px)': { display: 'none' } }}
+                  >
+                    Add
+                  </Text>
+
+                  <Text
+                    display='none'
+                    css={{ '@media (min-width: 600px)': { display: 'inline' } }}
+                  >
+                    Add Event
+                  </Text>
                 </Link>
                 <Link
                   href='/about'
                   color='white'
                   backgroundColor='#535448'
                   _hover={{ bg: '#dadad4', color: 'black' }}
-                  padding={(3, 2)}
+                  px={3}
+                  py={2}
                   borderRadius={4}
                 >
                   About
@@ -80,29 +101,6 @@ export const Navigation = () => {
         finish={() => setModalOpen(false)}
         categories={categories}
       />
-
-      {/*
-      <Dialog.Root open={modalOpen} onOpenChange={e => setModalOpen(e.open)}>
-        <Dialog.Backdrop />
-        <Dialog.Positioner>
-          <Dialog.Content>
-            <Dialog.Header>
-              <Dialog.Title>New Event</Dialog.Title>
-            </Dialog.Header>
-            <Dialog.Body>
-              <Button
-                onClick={() => setModalOpen(false)}
-                color='white'
-                backgroundColor='#535448'
-                _hover={{ bg: '#dadad4', color: 'black' }}
-              >
-                Cancel
-              </Button>
-            </Dialog.Body>
-          </Dialog.Content>
-        </Dialog.Positioner>
-      </Dialog.Root>
-      */}
     </>
   )
 }
